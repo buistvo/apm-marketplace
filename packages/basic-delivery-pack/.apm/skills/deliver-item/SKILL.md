@@ -13,6 +13,7 @@ You are delivering one GitHub issue in the current repository. Work through the 
 ## 1. Read the issue
 
 - If no issue number was given, ask for one and stop.
+- Don't assume anything about the issue. Read it carefully and ask the user to clarify anything that is unclear.
 - Read it with `gh issue view <number> --json number,title,body,url`. If `gh` is missing or not signed in, ask the user to paste the issue text.
 - List the acceptance criteria, numbered as in the issue.
 - If there are no acceptance criteria, or some can't be checked, say so and ask the user how to proceed before changing anything.
