@@ -4,7 +4,7 @@
 
 ## A. The basic pack's run
 
-Tokens (`/usage`): · Time: 4m 45s· Times I stepped in:0
+Tokens (`/usage`, Session): 18.8k output, 628 input, 1.0m cache read, 72.2k cache write ($2.12, Fable 5.2) · Time: 4m 45s · Times I stepped in: 0
 
 - What did it read?_Bash(gh, npm, git, cat, sed)_
 - What did it decide without asking?
@@ -37,9 +37,12 @@ Not done by me: trying the postcard by hand in `npm run dev`. Open the app, add 
 
 ## C. Plain prompt
 
-Tokens: 18k output Time: 12m Times I stepped in: 0
+Tokens: 18k output · Time: 12m · Times I stepped in: 0
 
-- with basic pack it cost less tokens and time.
+- What did the basic pack add, and what did it cost?
+  - **Proof.** Both runs wrote the feature, tests at all three levels (unit, component, e2e) and a walkthrough with screenshots and video, because `AGENTS.md` describes how. But the plain run left no `report.md` and no `verify.log` (`git show --stat plain-prompt`). Nothing maps each acceptance criterion to the test that proves it, and there's no saved `verify` result to check. The basic pack's `report.md` gives a Met / Not met row per criterion with its evidence, which is what I audited in block B.
+  - **Process.** The pack makes the agent check the starting point (clean tree, `verify` on `main` first), work on an `issue-<n>` branch and commit with a fixed message. The plain run left its changes uncommitted on the branch I made, so I had to commit them myself.
+  - **Cost.** About the same tokens (18.8k output with the pack, 18k plain), and the pack was faster: 4m 45s against 12m. So the pack's extra steps didn't cost more here. One run each, though, and block E shows runs drift by about 5%.
 
 ## D. Change log
 
@@ -64,14 +67,3 @@ Both runs were 0.1.4, in new headless sessions on Opus 5.5, with the same answer
   - **Different tests for the same criterion.** For criterion 4, run 1 also tests a browser with no clipboard API. Run 2 tests only a rejected write. For criterion 5, run 1 adds a component test that only the trip is in `localStorage`; run 2 relies on the reload e2e test alone.
   - The clarification answers were the same in both plans, because I gave the same answers. Run 2 also asked about a toggle and a dialog, where run 1 asked about a close button.
   - **Rule (my next change, 0.1.5 in section D):** "List every behaviour the issue leaves open that your change has to decide, such as what an existing control does once its action is done, or which file owns new state. Ask about each one with the `[NEEDS CLARIFICATION]` item. Anything you still decide yourself goes in `plan.md` under **Agent decisions**, with the reason, never only under risks."
-
-Task ran 4m 45s
-Session
-Estimated cost: $2.12
-Total duration (API): 2m 39s
-Total duration (wall): 4h 14m 14s
-Total code changes: 523 lines added, 2 lines removed
-Usage by model:
-claude-fable-5-2: 628 input, 18.8k output, 1.0m cache read, 72.2k cache write ($2.12)
-claude-haiku-5-5: 1.2k input, 302 output, 0 cache read, 0 cache write ($0.0003)
-Prompt cache (main): 12 requests · 92% of input tokens from cache · no misses · cold — idle 4h 6m 25s, next turn re-caches ~95.9k tokens
